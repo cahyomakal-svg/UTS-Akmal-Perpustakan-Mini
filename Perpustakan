@@ -1,0 +1,40 @@
+from abc import ABC, abstractmethod
+
+
+class Pinjaman(ABC):
+    @abstractmethod
+    def durasi(self) -> int:
+        """Lama peminjaman dalam hari."""
+        ...
+
+
+class Buku:
+    def __init__(self, judul: str, penulis: str) -> None:
+        self.judul = judul
+        self.penulis = penulis
+
+
+class BukuFiksi(Buku, Pinjaman):
+    def durasi(self) -> int:
+        return 7
+
+
+class BukuPelajaran(Buku, Pinjaman):
+    def durasi(self) -> int:
+        return 3
+
+
+def cetak_info(buku) -> None:
+    print(f"Judul   : {buku.judul}")
+    print(f"Penulis : {buku.penulis}")
+    print(f"Durasi  : {buku.durasi()} hari")
+
+
+if __name__ == "__main__":
+    daftar_buku = [
+        BukuFiksi("Laskar Pelangi", "Andrea Hirata"),
+        BukuPelajaran("Matematika Diskrit", "Rinaldi Munir"),
+    ]
+    for buku in daftar_buku:
+        cetak_info(buku)
+        print()
